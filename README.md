@@ -16,15 +16,16 @@ new skill. It's safe to run again.
 ## The flow
 
 ```
-grill ──► build ──► ship ──► (I confirm) ──► merged
-             │        ├─ prove
-diagnose ────┘        ├─ review  (escalates to sol-loop / council when risky)
-                      ├─ pr
-                      └─ babysit CI + bots
+brainstorm ──► grill ──► build ──► ship ──► (I confirm) ──► merged
+                            │        ├─ prove
+               diagnose ────┘        ├─ review  (escalates to review-loop / council when risky)
+                                     ├─ pr
+                                     └─ babysit CI + bots
 ```
 
 | Skill | Say | Does |
 |---|---|---|
+| `brainstorm` | "brainstorm" | Throws out lots of different ideas, riffs on the ones I pick, saves to `docs/ideas/<topic>.md` |
 | `grill` | "grill me" | Interviews me about a feature until it's settled, writes `docs/specs/<name>.md` |
 | `build` | "build this" | Branch, small tested slices, prove, hand to `ship` |
 | `diagnose` | "debug this" | Reproduce-first bug hunt, fix at the root |
@@ -33,9 +34,13 @@ diagnose ────┘        ├─ review  (escalates to sol-loop / council 
 | `ship` | "ship it" | Prove, review, PR, babysit, then **asks me before merging** |
 | `pr` | "file a PR" | Title + body (summary, evidence, merge danger) |
 | `vet-dep` | (automatic) | Checks a package is real before installing it |
+| `review-loop` | "review loop" | One fresh reviewer agent, up to 2 rounds, until we agree |
+| `council` | "council" | Several reviewer agents in parallel, one kind of bug each |
 
-From tstack, unchanged except `takeover` now points at `ship`:
-`council`, `sol-loop`, `leaving-pr-comments`, `modernize`, `takeover`.
+Reviewer models come from "Model routing" in my global `CLAUDE.md` (default: Haiku).
+
+From tstack: `leaving-pr-comments` and `modernize`. `review-loop` (was `sol-loop`)
+and `council` are rewritten to use Claude models only.
 
 Also `write-like-a-human` (see its own README for sources).
 
