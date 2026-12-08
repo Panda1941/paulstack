@@ -15,7 +15,7 @@ Asking to prove a change, or running any skill that calls this one, is permissio
 - Drive a browser, take screenshots, and read back files, saves, or API responses.
 - Run any test, lint, typecheck, or build command in the repo.
 
-If a project file says to ask before one of these methods, this permission replaces that rule for the proof. Rules about *how* to test still apply: use the commands and fixtures the project names. This does not cover production systems or real user data.
+If a project file says to ask before one of these methods, ask. Use the commands and fixtures the project names. This does not cover production systems or real user data.
 
 ## What counts, best first
 
@@ -46,10 +46,6 @@ For each thing the change does, also try:
 - one existing flow next to the change, to catch a regression
 
 A screen that says "Saved" only shows the claim. Read back the file, row, or API response to confirm the write.
-
-## Independence
-
-You grade your own work too kindly. For a non-trivial change you wrote, run the QA pass in **one** fresh subagent, using the QA model from the routing table. Give it the diff, the request, and this skill, and tell it to find where the change breaks without editing files. One subagent, not a swarm.
 
 ## Report
 

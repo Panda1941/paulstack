@@ -188,8 +188,8 @@ in the change summary.
 
 **Scoring rubric (when `--score` is set or mode is `detect`):** this is a
 judgment estimate, not a measurement. Show it as `[Score: ~NN/100 (estimate)]`
-and name the three inputs you counted.
-`score = 4 x patterns_hit + 25 x (1 - burstiness_normalized) + 15 x banned_vocab_ratio`, clamped 0-100.
+and name what drove it: how many patterns hit, how uniform the sentence
+lengths are, and how much banned vocabulary remains. Place it in a band:
 0-20 pristine human | 21-40 mostly human | 41-60 mixed | 61-80 AI-leaning | 81-100 pure AI smell.
 
 ## What to protect
