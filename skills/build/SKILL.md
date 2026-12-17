@@ -1,12 +1,12 @@
 ---
 name: build
-description: Implement a spec, issue, or settled plan in small tested slices, then hand off to ship. Use when Paul says 'build this' or 'implement the spec'.
+description: Implement a spec, issue, or settled plan in small tested slices, then hand off to full-stop. Use when Paul says 'build this' or 'implement the spec'.
 argument-hint: "[spec path or issue] [autopilot]"
 ---
 
 # Build
 
-Turn a settled plan into working, proven code on a branch, then hand it to `ship`.
+Turn a settled plan into working, proven code on a branch, then hand it to `full-stop`.
 
 ## Permissions
 
@@ -16,7 +16,7 @@ Asking to build is permission to do all of this without asking:
 - Edit the files the plan needs, and add tests.
 - Run tests, lint, typecheck, the dev server, and the app or game to prove the work.
 
-Ask first before deleting data, changing anything outside the repo, or going against a decision in the plan. Pushing and PRs belong to `ship`.
+Ask first before deleting data, changing anything outside the repo, or going against a decision in the plan. Pushing and PRs belong to `full-stop`.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Ask first before deleting data, changing anything outside the repo, or going aga
    3. Run the affected tests plus lint and typecheck on changed files. Hand the check runs to the model the routing table names.
    4. Commit the slice with a Conventional Commit message (`feat(scope): ...`) once the repo's checks pass.
 4. **Prove.** Check every change since the base commit against the plan, as described in "Proof". Fix every fail, commit, and re-prove only what the fix touched.
-5. **Hand off.** Load the `ship` skill (Skill tool, or read `../ship/SKILL.md`; don't work from memory) and continue with the base commit and the plan, in the same mode (normal or autopilot). If Paul only asked to build, stop and report what was built, the commits, the proof, and the decisions you made.
+5. **Hand off.** Load the `full-stop` skill, or `full-send` on autopilot (Skill tool, or read `../full-stop/SKILL.md`; don't work from memory), and continue with the base commit and the plan. If Paul only asked to build, stop and report what was built, the commits, the proof, and the decisions you made.
 
 ## Proof
 
@@ -46,7 +46,7 @@ Repo rules about which tests to run win. Delete throwaway test scripts when done
 
 Make the smallest change that does the job. No speculative options, extra abstraction, or "while I'm here" refactors: every extra line is something to review and maintain. Note unrelated problems for the report instead of fixing them.
 
-Before adding a dependency, follow `vet-dep`.
+Before adding a dependency, open the project's own repo or docs and use the install command from there.
 
 ## Examples
 

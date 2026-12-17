@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Write and file a short pull request that leads with the problem. Use when asked to open, file, or rewrite a PR, or when ship needs one.
+description: Write and file a short pull request that leads with the problem. Use when asked to open, file, or rewrite a PR, or when full-stop needs one.
 ---
 
 # PR
@@ -50,7 +50,7 @@ GOOD
 
 Add a section only when it earns its place, each in a line or two:
 
-- **Evidence:** how you proved it, when `ship` files the PR or a screenshot shows the change best.
+- **Evidence:** how you proved it, when `full-stop` files the PR or a screenshot shows the change best.
 - **Merge danger:** for migrations, data changes, or anything hard to undo. Say whether it can be reverted cleanly, and what could break for whom.
 
 If Paul wants to open the PR personally, give the text in a code block and don't file it.

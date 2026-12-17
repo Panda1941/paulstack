@@ -1,14 +1,11 @@
 ---
 name: write-like-a-human
 description: >
-  Write new content or rewrite existing drafts so they read like a specific
-  human wrote them. Covers articles, blog posts, LinkedIn posts, Facebook posts,
-  Reddit posts, short Instagram and X posts. Handles educational, instructional,
-  guide, opinion, journal, experience, review, and critical writing. Detects and
-  removes AI writing patterns, applies a chosen or mirrored voice, enforces
-  channel-specific rules, and runs a self-audit loop before delivering.
-user-invocable: true
-disable-model-invocation: true
+  Write or rewrite text so it sounds like a specific person, not AI. Use for
+  anything other people will read in Paul's name: posts, About pages,
+  announcements, report or README prose, messages, presentation scripts, or
+  when Paul says a text sounds cringe, sloppy, or like AI. Not for code, specs,
+  PR descriptions, or replies to Paul.
 argument-hint: '[write|rewrite|detect|onboard] "text or brief" [--channel blog|linkedin|facebook|reddit|instagram|x] [--voice clear-thinker|casual-storyteller|sharp-opinionated|warm-professional|technical|mirror] [--profile NAME] [--no-profile] [--score]'
 license: MIT
 metadata:
@@ -25,6 +22,15 @@ North star: **LLMs regress to the statistical mean. Humans are weird,
 specific, and inconsistent.** The fundamental AI tell is text that emerges
 from nowhere, addressed to no one, with no stake in its claims. If the reader
 cannot picture a specific person behind the words, it is not done.
+
+## Quick path
+
+If Paul didn't type `/write-like-a-human` and the text is short (a message, a
+post, a script, a few paragraphs), don't run the full pipeline. Read
+`references/banned-vocabulary.md` and `references/ai-patterns.md`, use the
+saved profile or Paul's own text in this thread as the voice, ask nothing,
+write it, remove every pattern you find, and hand over only the text. Keep it
+shorter than feels natural: "too long" is Paul's most common complaint.
 
 ## Modes
 

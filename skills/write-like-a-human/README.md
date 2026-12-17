@@ -139,8 +139,8 @@ unzip write-like-a-human.zip -d ~/.claude/skills/
 Expand-Archive write-like-a-human.zip "$HOME\.claude\skills\"
 ```
 
-The skill ships with `disable-model-invocation: true`, so Claude won’t auto-run
-it. You invoke it explicitly:
+Claude picks the skill up by itself for text other people will read. Type the
+command to choose a mode or options:
 
 ```
 /write-like-a-human write "a LinkedIn post about why I stopped cold-calling for land deals" --voice sharp-opinionated
@@ -149,11 +149,6 @@ it. You invoke it explicitly:
 /write-like-a-human onboard --profile dev-blog        (then paste 1–5 samples)
 /write-like-a-human write "release notes intro" --profile dev-blog
 ```
-
-If your Claude Code build refuses the slash command because of the
-`disable-model-invocation` flag (a known bug in some versions), say *“use the
-write-like-a-human skill on this”* instead. To let Claude trigger it
-automatically, delete the `disable-model-invocation: true` line from `SKILL.md`.
 
 ## File structure
 

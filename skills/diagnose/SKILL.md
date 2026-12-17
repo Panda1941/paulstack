@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: Find and fix the root cause of a bug, crash, or slowdown by reproducing it first. Use whenever Paul reports something broken, even casually ('this shit busted', 'doesn't work', 'why is it crashing', 'it's still broken', a screenshot of an error), not only when he says 'debug' or 'diagnose'.
+description: Find and fix the root cause of a bug, crash, or slowdown by reproducing it first. Use whenever Paul reports something broken, even casually ('this shit busted', 'doesn't work', 'why is it crashing', 'it's still broken', a screenshot of an error), not only on 'debug' or 'diagnose'.
 ---
 
 # Diagnose
@@ -22,7 +22,7 @@ Asking to diagnose is permission to do all of this without asking:
 - Add temporary logs, test harnesses, and fixtures, and run `git bisect`.
 - Write a regression test, fix the bug, and commit both.
 
-Ask first before touching production, real user data, or anything outside the repo. Pushing and PRs belong to `ship`.
+Ask first before touching production, real user data, or anything outside the repo. Pushing and PRs belong to `full-stop`.
 
 ## Steps
 
@@ -49,7 +49,7 @@ Ask first before touching production, real user data, or anything outside the re
    - Every `[DBG-` tag and throwaway harness is removed.
    - The commit message names the cause that turned out true.
 
-   Then load the `ship` skill if Paul wants it shipped. Otherwise report the cause, the fix, and the proof.
+   Then load the `full-stop` skill if Paul wants it shipped. Otherwise report the cause, the fix, and the proof.
 
 ## Examples
 

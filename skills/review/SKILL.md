@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a code change and fix the real findings, with a fresh reviewer for risky changes. Use when asked to review a branch, PR or diff, when Paul says 'deep review' or 'review loop', or when build, diagnose, or ship reach their review step.
+description: Review a code change and fix the real findings, with a fresh reviewer for risky changes. Use when asked to review a branch, PR or diff, when Paul says 'deep review' or 'review loop', or when build, diagnose, or full-stop reach their review step.
 argument-hint: "[base commit or PR number] [deep]"
 ---
 
@@ -18,7 +18,7 @@ Asking for a review is permission to fix what it finds. You can do all of this w
 - Run tests, lint, typecheck, and the app to check a finding or a fix.
 - Start the reviewer agents below.
 
-This does not cover pushing, opening a PR, or anything on the default branch. `ship` handles those.
+This does not cover pushing, opening a PR, or anything on the default branch. `full-stop` handles those.
 
 **Someone else's PR:** don't edit anything. Report the findings, and draft comments only if Paul wants them: short, say what's wrong, and hint at a direction instead of handing over the fix.
 
