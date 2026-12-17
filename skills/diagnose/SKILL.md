@@ -1,11 +1,16 @@
 ---
 name: diagnose
-description: Find and fix the root cause of a hard bug, crash, or slowdown with a reproduce-first loop. Use when Paul says 'debug this' or 'diagnose', or reports something broken with no obvious cause.
+description: Find and fix the root cause of a bug, crash, or slowdown by reproducing it first. Use whenever Paul reports something broken, even casually ('this shit busted', 'doesn't work', 'why is it crashing', 'it's still broken', a screenshot of an error), not only when he says 'debug' or 'diagnose'.
 ---
 
 # Diagnose
 
 Don't guess. Build a signal that goes red on this bug, then let it lead you to the cause. Guessed fixes often hide the symptom and leave the bug.
+
+## Pick the size
+
+- **Small:** you can see the cause in the first minute or two. Reproduce it, fix it at the source, run the same steps again, done. Skip the rest of this skill.
+- **Full:** the cause isn't clear, the bug is flaky, or a first fix already failed. Use all the steps below.
 
 Redact secrets in anything you show (`<REDACTED>`).
 
@@ -44,7 +49,7 @@ Ask first before touching production, real user data, or anything outside the re
    - Every `[DBG-` tag and throwaway harness is removed.
    - The commit message names the cause that turned out true.
 
-   Then continue into `ship` if Paul wants it shipped. Otherwise report the cause, the fix, and the proof.
+   Then load the `ship` skill if Paul wants it shipped. Otherwise report the cause, the fix, and the proof.
 
 ## Examples
 

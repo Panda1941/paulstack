@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Write and file a pull request that leads with the problem. Use when asked to open, file, or rewrite a PR, or when ship needs one.
+description: Write and file a short pull request that leads with the problem. Use when asked to open, file, or rewrite a PR, or when ship needs one.
 ---
 
 # PR
@@ -34,25 +34,7 @@ GOOD
 
 ## Body
 
-Use the repo's PR template if it has one. Otherwise:
-
-```markdown
-<One or two plain sentences: the problem, from the user's or player's side, then the fix.>
-
-## Summary
-<the smallest visual that makes the change clear: a call tree, component tree,
-file tree, pseudocode, a `diff` sketch, or a Mermaid diagram>
-
-## Evidence
-- **Before:** <failing output, screenshot, or repro>
-- **After:** <passing output, screenshot, or test run>
-
-## Merge danger
-**Door:** one-way or two-way (can it be cleanly reverted? migrations and deleted data are one-way)
-**Blast radius:** <one word>, <what could break and for whom>
-```
-
-Keep prose short. Open with the problem, not an inventory of everything you changed: reviewers need to know why before they care how.
+Use the repo's PR template if it has one. Otherwise keep it **1 to 3 plain sentences**: the problem from the user's side, the fix, and only what the code doesn't already say. This is the default for team repos and normal changes.
 
 BAD
 
@@ -62,18 +44,27 @@ GOOD
 
 > ✅ Players who updated lost their inventory because old saves didn't load. Old saves now upgrade on load.
 
-Put each visual next to the sentence it supports, and only show the files, calls, and states a reviewer needs.
+GOOD
 
-End the body with the attribution line the harness asks for.
+> ✅ Expired achievements can now be added or edited; past expiration dates are valid since you can earn something that has since expired.
+
+Add a section only when it earns its place, each in a line or two:
+
+- **Evidence:** how you proved it, when `ship` files the PR or a screenshot shows the change best.
+- **Merge danger:** for migrations, data changes, or anything hard to undo. Say whether it can be reverted cleanly, and what could break for whom.
+
+If Paul wants to open the PR personally, give the text in a code block and don't file it.
+
+End the body with the attribution line the harness asks for, unless the repo or Paul's memory says no AI attribution.
 
 ## Filing
 
 Write the body to a temp file, then:
 
 ```
-gh pr create --base <default> --head <branch> --title "<title>" --body-file <file>
+gh pr create --base <branch it merges into> --head <branch> --title "<title>" --body-file <file>
 ```
 
 Open a real PR, not a draft, so CI and review bots run. If GraphQL is rate-limited, use REST: `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 
-In T3 Code, call `link_pull_request` with the PR URL right after creating it. For comments posted on Paul's behalf, follow `leaving-pr-comments`.
+In T3 Code, call `link_pull_request` with the PR URL right after creating it. For comments posted on Paul's behalf, use the format in `../leaving-pr-comments/SKILL.md`, read as a file.

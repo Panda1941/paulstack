@@ -9,16 +9,16 @@ My Claude Code skills. Built on 2026-10-26 from
 .\install.ps1
 ```
 
-This links every folder in `skills/` into `~/.claude/skills/` as a junction.
-Edits in this repo apply to Claude Code right away. Re-run it after adding a
-new skill. It's safe to run again.
+This links every folder in `skills/` into Claude Code (`~/.claude/skills/`) and
+Gemini (`~/.gemini/config/skills/`) as a junction. Edits in this repo apply right
+away. Re-run it after adding or deleting a skill. It's safe to run again.
 
 ## The flow
 
 ```
 brainstorm ──► grill ──► build ──► ship ──► (I confirm) ──► merged
-                            │        ├─ prove
-               diagnose ────┘        ├─ review  (escalates to review-loop / council when risky)
+                            │        ├─ proof
+               diagnose ────┘        ├─ review  (adds a fresh reviewer when risky)
                                      ├─ pr
                                      └─ babysit CI + bots
 ```
@@ -27,22 +27,19 @@ brainstorm ──► grill ──► build ──► ship ──► (I confirm) 
 |---|---|---|
 | `brainstorm` | "brainstorm" | Throws out lots of different ideas, riffs on the ones I pick, saves to `docs/ideas/<topic>.md` |
 | `grill` | "grill me" | Interviews me about a feature until it's settled, writes `docs/specs/<name>.md` |
-| `build` | "build this" | Branch, small tested slices, prove, hand to `ship` |
-| `diagnose` | "debug this" | Reproduce-first bug hunt, fix at the root |
-| `prove` | "does it work?" | Evidence I can see: tests, running the app/game, before/after |
-| `review` | "review this" | Built-in code-review, verify findings, fix the real ones |
-| `ship` | "ship it" | Prove, review, PR, babysit, then **asks me before merging** |
-| `pr` | "file a PR" | Title + body (summary, evidence, merge danger) |
+| `build` | "build this" | Branch, small tested slices, proof, hand to `ship` |
+| `diagnose` | "this is broken" | Reproduces the bug first, fixes it at the root. Short path for small bugs |
+| `review` | "review this" | Built-in code-review, verify findings, fix the real ones. "Deep" adds a fresh reviewer |
+| `ship` | "ship it" | Proof, review, PR, babysit, then **asks me before merging** |
+| `pr` | "file a PR" | 1 to 3 sentence PR that leads with the problem |
+| `hillclimb` | "hillclimb", "council" | Blind judges score UI screenshots, fixes get built, repeat until the score levels off |
+| `catch-up` | "catch me up" | Checks if an old thread still matters, then drops it or rebases and sums it up in 15 seconds |
 | `vet-dep` | (automatic) | Checks a package is real before installing it |
-| `review-loop` | "review loop" | One fresh reviewer agent, up to 2 rounds, until we agree |
-| `council` | "council" | Several reviewer agents in parallel, one kind of bug each |
+| `ui-design-principles` | (automatic) | Checklist for building and polishing UI |
+| `write-like-a-human` | `/write-like-a-human` | Writes or rewrites text so it doesn't sound like AI (see its own README for sources) |
+| `leaving-pr-comments` | (read as a file) | Format for GitHub comments posted for me. Switched off in the skill list on purpose |
 
-Reviewer models come from "Model routing" in my global `CLAUDE.md` (default: Haiku).
-
-From tstack: `leaving-pr-comments` and `modernize`. `review-loop` (was `sol-loop`)
-and `council` are rewritten to use Claude models only.
-
-Also `write-like-a-human` (see its own README for sources).
+Models for reviewers and judges come from "Model routing" in my global `CLAUDE.md`.
 
 ## Autopilot
 
@@ -54,5 +51,5 @@ Project skills (like KDA's `ship-changes`) win for merging and deploying.
 
 Adapted from MIT-licensed work. Notices in `licenses/`:
 
-- supermatt (Matt Pocock, Leonid Svyatov): `grill`, `build`, `diagnose`, `prove`, `review`, `pr`, `vet-dep`
-- tstack (Theo Browne): `ship`, `pr`, `prove`, plus the unchanged tstack skills
+- supermatt (Matt Pocock, Leonid Svyatov): `grill`, `build`, `diagnose`, `review`, `pr`, `vet-dep`
+- tstack (Theo Browne): `ship`, `pr`, `review`, `catch-up`, `leaving-pr-comments`
