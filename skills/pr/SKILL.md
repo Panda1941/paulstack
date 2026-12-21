@@ -67,4 +67,4 @@ gh pr create --base <branch it merges into> --head <branch> --title "<title>" --
 
 Open a real PR, not a draft, so CI and review bots run. If GraphQL is rate-limited, use REST: `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 
-In T3 Code, call `link_pull_request` with the PR URL right after creating it. For comments posted on Paul's behalf, use the format in `../leaving-pr-comments/SKILL.md`, read as a file.
+In T3 Code, call `link_pull_request` with the PR URL right after creating it. For comments posted on Paul's behalf, use the format in `comments.md` in this folder.

@@ -18,13 +18,13 @@ Asking for a hillclimb is permission to do all of this without asking:
 - Run the app locally and take screenshots.
 - Start the judges each round.
 
-Merging or pushing to a shared branch still needs Paul, unless the request says autopilot. Follow the project's own design rules and any past design decisions in memory: judges don't know them, so you enforce them.
+Merging or pushing to a shared branch still needs Paul, unless Paul said full send. Follow the project's own design rules and any past design decisions in memory: judges don't know them, so you enforce them.
 
 ## Setup
 
 1. **Pin the target:** which page, which states (top, full page, opened, empty), and which widths. Use the project's main platform and theme.
 2. **Write a screenshot script** once and reuse it, so every round shows the same states with the same data. Check that the shots are sharp and complete before spending judges on them.
-3. **Pick the panel.** Three judges by default: Gemini Neon at medium, Opus at medium, Opus at low. Use whoever Paul names instead. If usage is tight, use Neon only.
+3. **Pick the panel.** Three judges by default: Opus at medium, Opus at low, Sonnet at medium. Use whoever Paul names instead. If usage is tight, use one Opus at medium.
 4. **Default to 3 rounds** after the baseline, unless Paul gives a number.
 
 ## Each round
@@ -39,7 +39,7 @@ Merging or pushing to a shared branch still needs Paul, unless the request says 
    Then list your top 10 changes by impact. For each: what, where, and why it helps the user.
    ```
 
-2. **Score.** The panel score is the mean of the three overall scores. Log it per round in a results file outside the repo.
+2. **Score.** The panel score is the mean of the judges' overall scores. Log it per round in a results file outside the repo.
 3. **Choose.** Take each judge's top 3 and decide for yourself. Build the ones you agree with and note why you skipped the rest. If judges contradict each other or an earlier round, pick one answer and stop going back and forth on it.
 4. **Build, check, commit, reshoot.**
 

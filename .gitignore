@@ -1,3 +1,5 @@
 .DS_Store
 Thumbs.db
 *.tmp
+# Voice profile distilled from my own writing
+skills/write-like-a-human/voice.md

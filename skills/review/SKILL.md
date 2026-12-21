@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a code change and fix the real findings, with a fresh reviewer for risky changes. Use when asked to review a branch, PR or diff, when Paul says 'deep review' or 'review loop', or when build, diagnose, or full-stop reach their review step.
+description: Review a code change and fix the real findings, with a fresh reviewer for risky changes. Use when asked to review a branch, PR or diff, when Paul says 'deep review' or 'review loop', or when full-stop reaches its review step.
 argument-hint: "[base commit or PR number] [deep]"
 ---
 
@@ -12,13 +12,7 @@ The change is the diff from the base to the working tree. Use the base you were 
 
 ## Permissions
 
-Asking for a review is permission to fix what it finds. You can do all of this without asking first:
-
-- Edit files to fix real findings, and commit the fixes to the current branch.
-- Run tests, lint, typecheck, and the app to check a finding or a fix.
-- Start the reviewer agents below.
-
-This does not cover pushing, opening a PR, or anything on the default branch. `full-stop` handles those.
+Asking for a review is permission to fix what it finds, commit the fixes to the current branch, and start the reviewer below. It doesn't cover pushing, opening a PR, or anything on the default branch.
 
 **Someone else's PR:** don't edit anything. Report the findings, and draft comments only if Paul wants them: short, say what's wrong, and hint at a direction instead of handing over the fix.
 
@@ -41,7 +35,7 @@ This does not cover pushing, opening a PR, or anything on the default branch. `f
 
 ## Fresh reviewer
 
-A reviewer with none of your context, who only reads. Use the review model from "Model routing" in Paul's `CLAUDE.md`, one reviewer per round, and wait for the result. It gets no history, so the brief must hold everything:
+A reviewer with none of your context, who only reads. Use Opus at `medium` effort, one reviewer per round, and wait for the result. It gets no history, so the brief must hold everything:
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
@@ -57,18 +51,6 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>   (keep ids sta
 ```
 
 Don't edit the files while it runs. Handle its findings with step 2. Run a second round only if a `blocker` or `should` was fixed or is disputed: send a fresh reviewer the same brief, the change since round 1, and how each id ended (`S1 fixed: early return when the save is missing (a1b2c3d)`). Two rounds at most, unless Paul asks for more. If a finding is still disputed after that, show both sides in 2 lines each and let Paul decide. Running out of rounds is not approval.
-
-## Example
-
-Finding: *"`load_game()` crashes when the save file doesn't exist."*
-
-BAD
-
-> ❌ Wrapped the loader in error handling, added a `fallback_save` setting, and wrote tests for five kinds of corrupt save files.
-
-GOOD
-
-> ✅ Confirmed: a new game calls `load_game()` before any save exists. Added an early return to defaults when the file is missing, plus one test for that case.
 
 ## Report
 

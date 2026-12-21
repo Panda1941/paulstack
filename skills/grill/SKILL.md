@@ -5,7 +5,7 @@ description: Interview Paul about a feature or plan until it's settled, then wri
 
 # Grill
 
-Interview Paul until you both understand what gets built. Then write it down so `build` can pick it up. Don't write code during a grill.
+Interview Paul until you both understand what gets built. Then write it down so another session can build it. Don't write code during a grill.
 
 ## The design tree
 
@@ -37,17 +37,6 @@ Use `AskUserQuestion` when it's available: recommended option first, labelled "(
 ➡️ <recommendation>
 ```
 
-## Examples
-
-BAD
-
-> ❌ **Q1. How should we store unlocks?** A new SQLite save system, or JSON files with versioning.
-
-GOOD
-
-> ✅ **Q1. How should we store unlocks?** Add a field to the existing save, or build a new save system.
-> ➡️ Existing save (Recommended): it already loads and saves. A new system only pays off if unlocks must survive a save wipe.
-
 ## Finish
 
 The session is done when the frontier is empty. Then:
@@ -75,4 +64,4 @@ What they will be able to do, from their side.
 - What we decided not to do.
 ```
 
-3. Offer to start `build` on it.
+3. Offer to build it with `full-stop`.

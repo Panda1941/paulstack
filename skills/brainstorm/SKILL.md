@@ -29,21 +29,5 @@ Help Paul find ideas worth building. This is the wide part, before `grill`: `gri
    | | Fun or value | Fresh | Fits Paul's scope and skills | Biggest risk |
    |---|---|---|---|---|
 
-   Recommend one, with the reason. If an idea already exists as a well-known game or product, say so: prior art is fine, but Paul should know. Hand any web searches for prior art to the research model from the routing table.
+   Recommend one, with the reason. If an idea already exists as a well-known game or product, say so: prior art is fine, but Paul should know. Look up prior art when you aren't sure.
 5. **Hand off.** Save the full list, the shortlist, and the pick to `docs/ideas/<topic>.md`. Then offer to `grill` the pick into a spec.
-
-## Examples
-
-Ideas for a small Godot game jam on the theme "growth":
-
-BAD
-
-> ❌ 1. A game where you grow a plant. 2. A game where you grow a city. 3. A game where you grow a character.
-
-All three are the same idea with a different noun.
-
-GOOD
-
-> ✅ 1. **Overgrown platformer:** every jump makes vines grow, so you build your own path, and also your own trap. *(Twist)*
-> 2. **Growing cursor:** your mouse pointer gets bigger with each click. *(Constraint)*
-> 3. **Rumour mill:** a lie you tell grows each time an NPC repeats it. *(Steal: real-world gossip)*

@@ -11,15 +11,15 @@ Get Paul back into flow on an old thread with as little reading as possible, or 
 
 Asking to catch up is permission to do all of this without asking:
 
-- Close this thread's own PRs and issues when the work is clearly obsolete, with a one-line reason.
-- Comment on a teammate's PR that replaces ours.
 - Rebase this thread's branch and push it with `--force-with-lease`.
 - Stop processes and remove temporary resources this thread started.
 - Settle the thread after a Drop.
 
+**Ask first** before closing a PR or issue, or commenting on a teammate's PR. Ask once, with the evidence and everything you'd close or post.
+
 Never merge anything, and never close a teammate's PR. If the repo's `CLAUDE.md` or Paul's memory says not to push or comment there, that wins.
 
-For every GitHub comment, use the format in `../leaving-pr-comments/SKILL.md`. Read the file directly, because that skill may be switched off in the skill list.
+For every GitHub comment, use the format in `../pr/comments.md`.
 
 ## 1. Check if the work is still needed
 
@@ -36,7 +36,7 @@ With no repo or no PR, check the files and the last state of the thread instead,
 
 ## 2A. Drop
 
-1. **Close** this thread's open PRs and obsolete issues. If a teammate's *open* PR replaces ours, leave the shared issue open for their PR to close.
+1. **Close,** after Paul's yes, this thread's open PRs and obsolete issues. If a teammate's *open* PR replaces ours, leave the shared issue open for their PR to close.
 2. **Notify.** In that case, comment on their PR: ours (link it) was closed in favor of theirs, and to tell Paul if theirs won't merge.
 3. **Clean up** only what this thread started (dev servers, watchers, temp databases, branches), by its recorded handle: task ID, PID after checking its command line, or exact name. Never by port, process name, or pattern. Leave shared data and uncommitted edits alone and mention them. In T3 Code, call `unwatch_pull_request` if you were watching.
 4. **Settle.** If everything above worked, call `t3_thread_organize` with `settle` as the last tool call in T3 Code, then give a short receipt. If anything failed, say what and leave the thread open.
